@@ -1,274 +1,480 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d35">
-<title>I.M.I SIÓN CHILE</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="Aplicación oficial de Iglesia Misionera Internacional Sion Chile.">
+  <title>I.M.I. SION CHILE</title>
 
-<style>
-:root {
-  --azul: #101d35;
-  --azul2: #1b2d4b;
-  --dorado: #c9a75a;
-  --crema: #f5f0e5;
-  --blanco: #ffffff;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--crema);
-  color: var(--azul);
-}
-header {
-  background: var(--azul);
-  color: white;
-  padding: 25px 20px 30px;
-  text-align: center;
-  border-bottom: 4px solid var(--dorado);
-}
-.logo {
-  width: 65px;
-  height: 48px;
-  border: 2px solid var(--dorado);
-  border-radius: 5px;
-  margin: 0 auto 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--dorado);
-  font-size: 27px;
-}
-header h1 {
-  font-size: 23px;
-  letter-spacing: 1.5px;
-  margin: 5px 0;
-}
-header p {
-  color: #e0d4b8;
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin: 8px 0 0;
-}
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 20px 16px 90px;
-}
-.welcome {
-  background: var(--azul2);
-  color: white;
-  padding: 22px;
-  border-radius: 13px;
-  margin-bottom: 22px;
-}
-.welcome small {
-  color: var(--dorado);
-  letter-spacing: 1px;
-}
-.welcome h2 {
-  font-size: 23px;
-  margin: 10px 0;
-}
-.welcome p {
-  color: #e1e5ec;
-  line-height: 1.5;
-  font-size: 14px;
-}
-.section-title {
-  font-size: 17px;
-  margin: 24px 0 13px;
-}
-.verse {
-  background: white;
-  border-left: 4px solid var(--dorado);
-  border-radius: 9px;
-  padding: 17px;
-  box-shadow: 0 2px 8px #0000000c;
-}
-.verse strong { color: #98752e; }
-.verse p {
-  line-height: 1.5;
-  font-size: 14px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.tile {
-  background: white;
-  border: 1px solid #e5dfd1;
-  border-radius: 10px;
-  padding: 17px 12px;
-  min-height: 105px;
-  text-align: left;
-  color: var(--azul);
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: bold;
-}
-.tile span {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 10px;
-}
-.tile:active { background: #eee6d5; }
-.page {
-  display: none;
-}
-.page.active { display: block; }
-.back {
-  background: none;
-  border: 0;
-  color: #98752e;
-  font-weight: bold;
-  font-size: 15px;
-  padding: 8px 0 18px;
-  cursor: pointer;
-}
-.content-card {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  line-height: 1.6;
-}
-.content-card h2 { margin-top: 0; }
-footer {
-  background: var(--azul);
-  color: #d9d2c2;
-  text-align: center;
-  padding: 20px;
-  font-size: 12px;
-  border-top: 3px solid var(--dorado);
-}
-@media (max-width: 360px) {
-  .grid { grid-template-columns: 1fr; }
-}
-</style>
+  <style>
+    :root {
+      --azul: #101d35;
+      --azul2: #1b2d4b;
+      --dorado: #c9a75a;
+      --crema: #f5f0e5;
+      --blanco: #ffffff;
+      --texto: #293448;
+      --borde: #e6dfd1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--crema);
+      color: var(--texto);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: var(--azul);
+      color: white;
+      text-align: center;
+      padding: 30px 18px 26px;
+      border-bottom: 3px solid var(--dorado);
+    }
+
+    .logo-space {
+      width: 100px;
+      height: 100px;
+      border: 1px solid var(--dorado);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dorado);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      letter-spacing: 2px;
+      margin: 8px 0;
+    }
+
+    header p {
+      color: #d9d2c2;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    main {
+      max-width: 680px;
+      margin: auto;
+      padding: 20px 16px 45px;
+      min-height: 65vh;
+    }
+
+    .welcome {
+      background: linear-gradient(135deg, var(--azul), var(--azul2));
+      color: white;
+      padding: 25px 22px;
+      border-radius: 13px;
+      margin-bottom: 25px;
+      border-left: 3px solid var(--dorado);
+    }
+
+    .welcome small {
+      color: var(--dorado);
+      letter-spacing: 2px;
+    }
+
+    .welcome h2 {
+      font-size: 25px;
+      margin: 12px 0;
+    }
+
+    .welcome p {
+      color: #e0e5ed;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 17px;
+      color: var(--azul);
+      margin: 27px 0 13px;
+    }
+
+    .verse {
+      background: white;
+      border-left: 4px solid var(--dorado);
+      padding: 18px;
+      border-radius: 9px;
+      line-height: 1.6;
+    }
+
+    .verse strong {
+      color: #98752e;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .verse p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .tile {
+      background: white;
+      border: 1px solid var(--borde);
+      border-radius: 11px;
+      padding: 19px 13px;
+      min-height: 112px;
+      text-align: left;
+      color: var(--azul);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .tile:hover {
+      border-color: var(--dorado);
+      transform: translateY(-2px);
+    }
+
+    .tile span {
+      display: block;
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .page {
+      display: none;
+      animation: aparecer 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back {
+      background: none;
+      border: 0;
+      color: #98752e;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 8px 0 18px;
+      cursor: pointer;
+    }
+
+    .content-card {
+      background: white;
+      padding: 22px;
+      border: 1px solid var(--borde);
+      border-radius: 11px;
+      line-height: 1.7;
+    }
+
+    .content-card h2 {
+      color: var(--azul);
+      margin-top: 0;
+      font-size: 21px;
+    }
+
+    .content-card p {
+      font-size: 14px;
+    }
+
+    .notice {
+      background: #f5f0e5;
+      border-left: 3px solid var(--dorado);
+      padding: 13px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .subsection {
+      background: white;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      padding: 15px;
+      margin-top: 12px;
+    }
+
+    .subsection h3 {
+      color: var(--azul);
+      font-size: 15px;
+      margin: 0 0 7px;
+    }
+
+    .subsection p {
+      font-size: 13px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: var(--azul);
+      color: #d9d2c2;
+      text-align: center;
+      padding: 23px 15px;
+      font-size: 12px;
+      border-top: 3px solid var(--dorado);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 360px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 19px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">▱</div>
-  <h1>I.M.I SIÓN CHILE</h1>
-  <p>IGLESIA MISIONERA INTERNACIONAL</p>
+  <div class="logo-space">LOGO OFICIAL</div>
+  <h1>I.M.I. SION CHILE</h1>
+  <p>IGLESIA MISIONERA INTERNACIONAL SION</p>
 </header>
 
 <main>
 
-<section id="inicio" class="page active">
-  <div class="welcome">
-    <small>BIENVENIDOS</small>
-    <h2>Una misión, siete iglesias</h2>
-    <p>Un espacio para crecer en la Palabra de Dios, compartir nuestras actividades y mantenernos unidos como misión.</p>
-  </div>
+  <section id="inicio" class="page active">
 
-  <h3 class="section-title">Palabra del día</h3>
-  <div class="verse">
-    <strong>LECTURA BÍBLICA</strong>
-    <p>Próximamente encontrarás aquí el versículo y la reflexión diaria.</p>
-    <strong>RVR1960</strong>
-  </div>
+    <div class="welcome">
+      <small>BIENVENIDO</small>
+      <h2>I.M.I. SION CHILE</h2>
+      <p>
+        Un espacio de encuentro con la Palabra de Dios,
+        de edificación espiritual y de información sobre
+        las actividades de nuestra misión.
+      </p>
+    </div>
 
-  <h3 class="section-title">Explora nuestra aplicación</h3>
-  <div class="grid">
-    <button class="tile" onclick="abrir('biblia')"><span>📖</span>Santa Biblia</button>
-    <button class="tile" onclick="abrir('reflexion')"><span>🕊️</span>Reflexión del día</button>
-    <button class="tile" onclick="abrir('predicas')"><span>🎙️</span>Predicaciones</button>
-    <button class="tile" onclick="abrir('alabanzas')"><span>🎵</span>Alabanzas</button>
-    <button class="tile" onclick="abrir('en-vivo')"><span>📺</span>En vivo</button>
-    <button class="tile" onclick="abrir('programa')"><span>📡</span>Programa especial</button>
-    <button class="tile" onclick="abrir('iglesias')"><span>⛪</span>Nuestras iglesias</button>
-    <button class="tile" onclick="abrir('calendario')"><span>📅</span>Calendario</button>
-  </div>
-</section>
+    <h3 class="section-title">Palabra del día</h3>
 
-<section id="biblia" class="page">
-  <button class="back" onclick="volver()">← Volver al inicio</button>
-  <div class="content-card">
-    <h2>📖 Santa Biblia</h2>
-    <p>La Palabra de Dios estará disponible aquí, con navegación por los 66 libros y sus capítulos.</p>
-    <p>Versión prevista: Reina-Valera 1960, sujeta a autorización de uso del texto.</p>
-  </div>
-</section>
+    <div class="verse">
+      <strong>LECTURA BÍBLICA</strong>
+      <p>
+        La Palabra de Dios es el fundamento de nuestra fe
+        y la guía para nuestra vida.
+      </p>
+      <strong>REINA-VALERA 1960</strong>
+    </div>
 
-<section id="reflexion" class="page">
-  <button class="back" onclick="volver()">← Volver al inicio</button>
-  <div class="content-card">
-    <h2>🕊️ Reflexión del día</h2>
-    <p>En este espacio se publicarán las reflexiones preparadas por la administración de la misión.</p>
-  </div>
-</section>
+    <h3 class="section-title">Explora nuestra aplicación</h3>
 
-<section id="predicas" class="page">
-  <button class="back" onclick="volver()">← Volver al inicio</button>
-  <div class="content-card">
-    <h2>🎙️ Predicaciones</h2>
-    <p>Próximamente encontrarás aquí los mensajes y estudios bíblicos de nuestras iglesias.</p>
-  </div>
-</section>
+    <div class="grid">
+      <button class="tile" onclick="abrir('biblia')">
+        <span>📖</span>Santa Biblia
+      </button>
 
-<section id="alabanzas" class="page">
-  <button class="back" onclick="volver()">← Volver al inicio</button>
-  <div class="content-card">
-    <h2>🎵 Alabanzas</h2>
-    <p>Un espacio para acceder a las alabanzas y canciones de adoración.</p>
-  </div>
-</section>
+      <button class="tile" onclick="abrir('reflexion')">
+        <span>🕊️</span>Reflexión diaria
+      </button>
 
-<section id="en-vivo" class="page">
-  <button class="back" onclick="volver()">← Volver al inicio</button>
-  <div class="content-card">
-    <h2>📺 Transmisiones en vivo</h2>
-    <p>Desde aquí podrás acceder a las transmisiones de nuestras siete iglesias.</p>
-  </div>
-</section>
+      <button class="tile" onclick="abrir('predicas')">
+        <span>🎙️</span>Predicaciones
+      </button>
 
-<section id="programa" class="page">
-  <button class="back" onclick="volver()">← Volver al inicio</button>
-  <div class="content-card">
-    <h2>📡 Velando a los pies de la Palabra</h2>
-    <p>Programa especial de la presidencia de nuestra misión, desde Cañete.</p>
-  </div>
-</section>
+      <button class="tile" onclick="abrir('alabanzas')">
+        <span>🎵</span>Alabanzas
+      </button>
 
-<section id="iglesias" class="page">
-  <button class="back" onclick="volver()">← Volver al inicio</button>
-  <div class="content-card">
-    <h2>⛪ Nuestras iglesias</h2>
-    <p>Próximamente encontrarás la información, fotografías y enlaces oficiales de las siete iglesias de I.M.I SIÓN CHILE.</p>
-  </div>
-</section>
+      <button class="tile" onclick="abrir('en-vivo')">
+        <span>📺</span>Transmisiones en vivo
+      </button>
 
-<section id="calendario" class="page">
-  <button class="back" onclick="volver()">← Volver al inicio</button>
-  <div class="content-card">
-    <h2>📅 Calendario de actividades</h2>
-    <p>Campañas, cultos, vigilias, conferencias y aniversarios de nuestras iglesias.</p>
-  </div>
-</section>
+      <button class="tile" onclick="abrir('programa')">
+        <span>📡</span>Programa especial
+      </button>
+
+      <button class="tile" onclick="abrir('iglesias')">
+        <span>⛪</span>Nuestras iglesias
+      </button>
+
+      <button class="tile" onclick="abrir('calendario')">
+        <span>📅</span>Calendario
+      </button>
+    </div>
+
+  </section>
+
+  <section id="biblia" class="page">
+    <button class="back" onclick="volver()">← Volver al inicio</button>
+
+    <div class="content-card">
+      <h2>📖 Santa Biblia</h2>
+      <p>
+        Un espacio dedicado a la lectura y estudio de las
+        Sagradas Escrituras.
+      </p>
+      <div class="notice">
+        Versión prevista: Reina-Valera 1960.
+        La integración del texto bíblico requiere una
+        fuente autorizada.
+      </div>
+    </div>
+  </section>
+
+  <section id="reflexion" class="page">
+    <button class="back" onclick="volver()">← Volver al inicio</button>
+
+    <div class="content-card">
+      <h2>🕊️ Reflexión diaria</h2>
+      <p>
+        Un espacio para compartir enseñanzas y reflexiones
+        fundamentadas en la Palabra de Dios.
+      </p>
+      <div class="notice">
+        Aquí se incorporarán las reflexiones preparadas
+        por la administración de la misión.
+      </div>
+    </div>
+  </section>
+
+  <section id="predicas" class="page">
+    <button class="back" onclick="volver()">← Volver al inicio</button>
+
+    <div class="content-card">
+      <h2>🎙️ Predicaciones</h2>
+      <p>
+        Mensajes, enseñanzas y estudios bíblicos para
+        la edificación de la iglesia.
+      </p>
+      <div class="notice">
+        Aquí se organizará el archivo de predicaciones
+        y sus respectivos videos.
+      </div>
+    </div>
+  </section>
+
+  <section id="alabanzas" class="page">
+    <button class="back" onclick="volver()">← Volver al inicio</button>
+
+    <div class="content-card">
+      <h2>🎵 Alabanzas</h2>
+      <p>
+        Un espacio dedicado a la música y las alabanzas
+        de adoración.
+      </p>
+      <div class="notice">
+        Aquí se incorporarán los contenidos musicales
+        disponibles para la aplicación.
+      </div>
+    </div>
+  </section>
+
+  <section id="en-vivo" class="page">
+    <button class="back" onclick="volver()">← Volver al inicio</button>
+
+    <div class="content-card">
+      <h2>📺 Transmisiones en vivo</h2>
+      <p>
+        Accede a las transmisiones y actividades
+        especiales de I.M.I. SION CHILE.
+      </p>
+      <div class="notice">
+        Aquí se integrarán los enlaces oficiales
+        de las transmisiones.
+      </div>
+    </div>
+  </section>
+
+  <section id="programa" class="page">
+    <button class="back" onclick="volver()">← Volver al inicio</button>
+
+    <div class="content-card">
+      <h2>📡 Velando a los pies de la Palabra</h2>
+      <p>
+        Programa especial de la presidencia de nuestra
+        misión, desde Cañete.
+      </p>
+      <div class="notice">
+        Aquí se incorporará el acceso al programa
+        y sus emisiones.
+      </div>
+    </div>
+  </section>
+
+  <section id="iglesias" class="page">
+    <button class="back" onclick="volver()">← Volver al inicio</button>
+
+    <div class="content-card">
+      <h2>⛪ Nuestras iglesias</h2>
+      <p>
+        Conoce las congregaciones, sus actividades
+        y la información de contacto.
+      </p>
+      <div class="notice">
+        Aquí se incorporará la información individual
+        de cada congregación.
+      </div>
+    </div>
+  </section>
+
+  <section id="calendario" class="page">
+    <button class="back" onclick="volver()">← Volver al inicio</button>
+
+    <div class="content-card">
+      <h2>📅 Calendario de actividades</h2>
+      <p>
+        Consulta las actividades y encuentros de
+        nuestra misión.
+      </p>
+
+      <div class="subsection">
+        <h3>Actividades de la misión</h3>
+        <p>
+          Cultos, campañas, vigilias, conferencias,
+          aniversarios y encuentros especiales.
+        </p>
+      </div>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  I.M.I SIÓN CHILE<br>
-  Iglesia Misionera Internacional
+  <strong>I.M.I. SION CHILE</strong><br>
+  Iglesia Misionera Internacional Sion<br>
+  <span>© 2026</span>
 </footer>
 
 <script>
-function abrir(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0, 0);
-}
-function volver() {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('inicio').classList.add('active');
-  window.scrollTo(0, 0);
-}
+  function abrir(id) {
+    document.querySelectorAll('.page').forEach(function(p) {
+      p.classList.remove('active');
+    });
+
+    const pagina = document.getElementById(id);
+
+    if (pagina) {
+      pagina.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function volver() {
+    abrir('inicio');
+  }
 </script>
 
 </body>
